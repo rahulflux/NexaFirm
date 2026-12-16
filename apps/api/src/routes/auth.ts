@@ -26,8 +26,13 @@ export async function authRoutes(app: FastifyInstance) {
       { sub: user.id, role: user.role, email: user.email },
       { expiresIn: "15m" },
     );
+    const refreshToken = app.jwt.sign(
+      { sub: user.id, role: user.role, email: user.email, tokenType: "refresh" },
+      { expiresIn: "7d" },
+    );
     return {
       accessToken,
+      refreshToken,
       user: { id: user.id, name: user.name, email: user.email, role: user.role },
     };
   });
