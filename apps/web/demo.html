@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#596851" />
+  <meta name="description" content="NexaFirm — Chartered Accountancy firm operations platform." />
+  <title>NexaFirm · Interactive Product Preview</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NexaFirm home">
+        <span class="brand-mark">N</span><span>NexaFirm</span>
+      </a>
+      <div class="workspace"><span class="workspace-dot"></span><span>Demo workspace</span><span class="chevron">⌄</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-item" href="#clients"><span>♧</span> Clients <small>24</small></a>
+        <a class="nav-item" href="#engagements"><span>◫</span> Engagements <small>8</small></a>
+        <a class="nav-item" href="#documents"><span>▤</span> Documents</a>
+        <a class="nav-item" href="#accounting"><span>⌗</span> Accounting</a>
+        <a class="nav-item" href="#tax"><span>◈</span> Tax & compliance</a>
+        <a class="nav-item" href="#invoices"><span>▧</span> Invoices</a>
+        <a class="nav-item" href="#reports"><span>▥</span> Reports</a>
+      </nav>
+      <p class="nav-label management-label">MANAGEMENT</p>
+      <nav class="nav">
+        <a class="nav-item" href="#team"><span>♙</span> Team & roles</a>
+        <a class="nav-item" href="#settings"><span>⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="avatar">NF</div><div><strong>NexaFirm Admin</strong><small>Demo administrator</small></div><span class="more">···</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span>/</span> Overview</div>
+        <div class="top-actions"><span class="demo-pill">DEMO DATA</span><button class="icon-button" aria-label="Notifications">♧</button><div class="avatar small">NF</div></div>
+      </header>
+      <section class="content" id="overview">
+        <div class="welcome-row"><div><p class="eyebrow">TUESDAY, 16 DECEMBER 2026</p><h1>Good afternoon.</h1><p class="muted">Here’s what’s happening across your firm today.</p></div><button class="primary-button" id="newTask">＋ New task</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Active clients</span><span class="stat-icon blue">♧</span></div><strong>248</strong><small><b class="positive">↑ 12%</b> vs last month</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Open engagements</span><span class="stat-icon violet">◫</span></div><strong>36</strong><small>Across 5 service lines</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending tasks</span><span class="stat-icon amber">◷</span></div><strong>19</strong><small><b class="warning">7 due soon</b></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Outstanding invoices</span><span class="stat-icon green">▧</span></div><strong>रु 8.4L</strong><small>12 invoices awaiting payment</small></article>
+        </div>
+        <div class="section-grid">
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Recent activity</h2><p>Latest updates from your workspace</p></div><a href="#activity">View all</a></div>
+            <div class="activity-list">
+              <div class="activity"><span class="activity-icon blue">♧</span><div><strong>New client onboarded</strong><p>Himalayan Traders · Client profile created</p><small>12 minutes ago · Client management</small></div></div>
+              <div class="activity"><span class="activity-icon violet">◫</span><div><strong>Audit engagement updated</strong><p>Everest Manufacturing · Fieldwork in progress</p><small>1 hour ago · Audit & assurance</small></div></div>
+              <div class="activity"><span class="activity-icon green">▧</span><div><strong>Invoice payment recorded</strong><p>INV-2026-0148 · रु 45,000 received</p><small>3 hours ago · Billing</small></div></div>
+              <div class="activity"><span class="activity-icon amber">▤</span><div><strong>Document uploaded</strong><p>Q2 Bank Statements · Sunrise Suppliers</p><small>Yesterday · Documents</small></div></div>
+            </div>
+          </section>
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div><h2>Priority tasks</h2><p>Items that need attention</p></div><a href="#tasks">See all</a></div>
+            <div class="task-list" id="taskList">
+              <label class="task"><input type="checkbox"><span><strong>Review VAT return</strong><small>Sunrise Suppliers · Today</small></span><em class="tag red">Urgent</em></label>
+              <label class="task"><input type="checkbox"><span><strong>Approve audit report</strong><small>Everest Manufacturing · 18 Dec</small></span><em class="tag amber">High</em></label>
+              <label class="task"><input type="checkbox"><span><strong>Send engagement letter</strong><small>Himalayan Traders · 19 Dec</small></span><em class="tag blue-tag">Normal</em></label>
+              <label class="task"><input type="checkbox"><span><strong>Reconcile bank statement</strong><small>Northstar Services · 20 Dec</small></span><em class="tag blue-tag">Normal</em></label>
+            </div>
+          </section>
+        </div>
+        <section class="panel modules-panel">
+          <div class="panel-heading"><div><h2>Platform modules</h2><p>Core areas of the NexaFirm workspace</p></div><span class="module-count">10 MODULES</span></div>
+          <div class="module-grid">
+            <a href="#clients"><span class="module-icon blue">♧</span><b>Client management</b><small>Profiles, onboarding & portal</small></a>
+            <a href="#engagements"><span class="module-icon violet">◫</span><b>Audit & engagements</b><small>Planning, fieldwork & review</small></a>
+            <a href="#documents"><span class="module-icon amber">▤</span><b>Document centre</b><small>Secure files & approvals</small></a>
+            <a href="#accounting"><span class="module-icon green">⌗</span><b>Accounting</b><small>Journals, ledgers & reports</small></a>
+            <a href="#tax"><span class="module-icon red">◈</span><b>Tax & compliance</b><small>Returns, deadlines & filings</small></a>
+            <a href="#invoices"><span class="module-icon blue">▧</span><b>Billing & invoices</b><small>Fees, payments & reminders</small></a>
+            <a href="#team"><span class="module-icon violet">♙</span><b>People & access</b><small>Employees, roles & permissions</small></a>
+            <a href="#reports"><span class="module-icon green">▥</span><b>Analytics & reports</b><small>Firm-wide performance</small></a>
+          </div>
+        </section>
+        <footer>© 2026 NexaFirm · Built for modern CA practices <span>Preview environment · Sample data only</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
