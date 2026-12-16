@@ -26,15 +26,26 @@ export async function authRoutes(app: FastifyInstance) {
       { sub: user.id, role: user.role, email: user.email },
       { expiresIn: "15m" },
     );
-    const refreshToken = app.jwt.sign(
-      { sub: user.id, role: user.role, email: user.email, tokenType: "refresh" },
-      { expiresIn: "7d" },
-    );
     return {
       accessToken,
-      refreshToken,
       user: { id: user.id, name: user.name, email: user.email, role: user.role },
     };
+  });
+
+  app.post("/auth/refresh", async (request, reply) => {
+    const parsed = z.object({ refreshToken: z.string().min(20) }).safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: "VALIDATION_ERROR" });
+    try {
+      const payload = app.jwt.verify<{ sub: string; tokenType?: string }>(parsed.data.refreshToken);
+      if (payload.tokenType !== "refresh") return reply.code(401).send({ error: "INVALID_REFRESH_TOKEN" });
+      const user = await prisma.user.findUnique({ where: { id: payload.sub } });
+      if (!user?.isActive) return reply.code(401).send({ error: "UNAUTHORIZED" });
+      const accessToken = app.jwt.sign({ sub: user.id, role: user.role, email: user.email }, { expiresIn: "15m" });
+      const refreshToken = app.jwt.sign({ sub: user.id, role: user.role, email: user.email, tokenType: "refresh" }, { expiresIn: "7d" });
+      return { accessToken, refreshToken };
+    } catch {
+      return reply.code(401).send({ error: "INVALID_REFRESH_TOKEN" });
+    }
   });
 
   app.get("/auth/me", { preHandler: authenticate }, async (request, reply) => {
