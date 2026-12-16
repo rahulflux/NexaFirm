@@ -1,0 +1,26 @@
+name: NexaFirm API checks
+on:
+  push:
+    branches: [main]
+    paths: ["apps/api/**", ".github/workflows/api-check.yml"]
+  pull_request:
+    paths: ["apps/api/**", ".github/workflows/api-check.yml"]
+permissions:
+  contents: read
+jobs:
+  typecheck-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx prisma validate
+        env:
+          DATABASE_URL: postgresql://nexafirm:placeholder@localhost:5432/nexafirm?schema=public
+      - run: npx prisma generate
+      - run: npm run build
