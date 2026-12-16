@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nexafirm
+      POSTGRES_PASSWORD: change-this-local-password
+      POSTGRES_DB: nexafirm
+    ports:
+      - "5432:5432"
+    volumes:
+      - nexafirm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexafirm -d nexafirm"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  nexafirm_pgdata:
